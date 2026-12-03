@@ -7,18 +7,17 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: pubsLive.qmd
+      - href: pubslive.qmd
         text: Publications
-      - href: currvit.qmd
-        text: CV
 
 format:
   html:
+    email-obfuscation: javascript
     theme:
-      - cosmo
-      - brand
+      light: [flatly, brand]
+      dark: [darkly, brand]
     css: styles.css
     toc: true
-
+    
 editor: visual
 

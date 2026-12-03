@@ -1,89 +1,168 @@
 ---
 title: "Publications"
 ---
-```{r setup, include=FALSE}
+```{r setup, include=FALSE, message=FALSE}
 library(dplyr)
 library(glue)
 library(httr2)
 
-ORCID_ID       <- "0000-0001-6229-7936"
-HIGHLIGHT      <- "Goodge, T"   # as it appears in APA format
+ORCID_ID  <- "0000-0001-6229-7936"
+# Bolds your name in APA ("Goodge, T.") and in ORCID credit names ("Thomas Goodge")
+HIGHLIGHT <- "(Goodge, T\\.( A\\.)?|Thomas (A\\.? )?Goodge|T\\. ?(A\\. ?)?Goodge)"
 
-# ── Fetch works list from ORCID (we only need DOIs and years) ────────────────
-fetch_orcid_dois <- function(orcid_id) {
-  message("Fetching ORCID works list...")
-  resp <- request(glue("https://pub.orcid.org/v3.0/{orcid_id}/works")) |>
-    req_headers(Accept = "application/json") |>
-    req_perform()
+`%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a
 
-  groups <- resp_body_json(resp)$group
-
-  bind_rows(lapply(groups, function(g) {
-    summary <- g$`work-summary`[[1]]
-
-    # Year
-    year <- tryCatch(
-      as.integer(summary$`publication-date`$year$value),
-      error = function(e) NA_integer_
-    )
-
-    # DOI from external IDs
-    doi <- tryCatch({
-      ids <- summary$`external-ids`$`external-id`
-      doi_entry <- Filter(function(x) x$`external-id-type` == "doi", ids)
-      if (length(doi_entry) > 0) doi_entry[[1]]$`external-id-value` else NA_character_
-    }, error = function(e) NA_character_)
-
-    data.frame(doi = doi, year = year, stringsAsFactors = FALSE)
-  })) |>
-    filter(!is.na(doi), !is.na(year)) |>
-    arrange(desc(year))
+# Strip URL / "doi:" prefixes so every DOI is a bare 10.xxxx/... string
+clean_doi <- function(x) {
+  x <- tolower(trimws(x))
+  sub("^(https?://(dx\\.)?doi\\.org/|doi:\\s*)", "", x)
 }
 
-# ── Fetch APA citation for a single DOI via doi.org content negotiation ──────
+# Look for a DOI across the group AND every source in it, not just the first
+get_doi <- function(group) {
+  ids <- c(
+    group$`external-ids`$`external-id`,
+    do.call(c, lapply(group$`work-summary`, function(s) s$`external-ids`$`external-id`))
+  )
+  doi_ids <- Filter(function(e) identical(e$`external-id-type`, "doi"), ids)
+  if (length(doi_ids) == 0) return(NA_character_)
+  # Prefer the work's own DOI over e.g. the parent book's ("part-of")
+  self <- Filter(function(e) identical(e$`external-id-relationship`, "self"), doi_ids)
+  pick <- if (length(self)) self[[1]] else doi_ids[[1]]
+  clean_doi(pick$`external-id-normalized`$value %||% pick$`external-id-value`)
+}
+
+# First non-empty year across all sources in the group
+get_year <- function(group) {
+  for (s in group$`work-summary`) {
+    y <- s$`publication-date`$year$value
+    if (!is.null(y)) return(as.integer(y))
+  }
+  NA_integer_
+}
+
+# ── Fetch works list from ORCID ──────────────────────────────────────────────
+fetch_orcid_works <- function(orcid_id) {
+  message("Fetching ORCID works list...")
+  groups <- request(glue("https://pub.orcid.org/v3.0/{orcid_id}/works")) |>
+    req_headers(Accept = "application/json") |>
+    req_perform() |>
+    resp_body_json() |>
+    (\(x) x$group)()
+
+  message(glue("ORCID returned {length(groups)} work groups"))
+
+  bind_rows(lapply(groups, function(g) {
+    first <- g$`work-summary`[[1]]
+    data.frame(
+      put_code = as.character(first$`put-code`),
+      doi      = get_doi(g),
+      year     = get_year(g),
+      title    = as.character(first$title$title$value %||% NA_character_),
+      journal  = as.character(first$`journal-title`$value %||% NA_character_),
+      url      = as.character(first$url$value %||% NA_character_),
+      type     = as.character(first$type %||% NA_character_),
+      stringsAsFactors = FALSE
+    )
+  }))
+}
+
+# ── APA citation via doi.org content negotiation (with retries) ──────────────
 fetch_apa <- function(doi) {
+  if (is.na(doi)) return(NA_character_)
   tryCatch({
-    resp <- request(glue("https://doi.org/{doi}")) |>
+    request(glue("https://doi.org/{doi}")) |>
       req_headers(Accept = "text/x-bibliography; style=apa") |>
-      req_perform()
-    stringr::str_trim(resp_body_string(resp))
+      req_retry(max_tries = 3) |>
+      req_perform() |>
+      resp_body_string() |>
+      stringr::str_trim()
   }, error = function(e) {
-    message("  Could not fetch APA for: ", doi)
+    message("  Could not fetch APA for ", doi, ": ", conditionMessage(e))
     NA_character_
   })
 }
 
-# ── Cache wrapper ─────────────────────────────────────────────────────────────
-cache_file <- "_pubs_cache.rds"
+# ── Authors from the full ORCID record (used only for fallback entries) ──────
+fetch_orcid_authors <- function(orcid_id, put_code) {
+  tryCatch({
+    w <- request(glue("https://pub.orcid.org/v3.0/{orcid_id}/work/{put_code}")) |>
+      req_headers(Accept = "application/json") |>
+      req_perform() |>
+      resp_body_json()
+    nm <- vapply(w$contributors$contributor,
+                 function(c) c$`credit-name`$value %||% NA_character_,
+                 character(1))
+    nm <- nm[!is.na(nm)]
+    if (length(nm)) paste(nm, collapse = ", ") else NA_character_
+  }, error = function(e) NA_character_)
+}
+
+# ── Cache wrapper (new file name so the old 13-entry cache is ignored) ───────
+cache_file <- "_pubs_cache_v2.rds"
 
 if (file.exists(cache_file) &&
     difftime(Sys.time(), file.mtime(cache_file), units = "days") < 7) {
   message("Using cached publications data")
   pubs <- readRDS(cache_file)
 } else {
-  dois <- fetch_orcid_dois(ORCID_ID)
+  works <- fetch_orcid_works(ORCID_ID)
 
-  message(glue("Fetching APA citations for {nrow(dois)} works..."))
-  dois$apa <- sapply(seq_len(nrow(dois)), function(i) {
-    Sys.sleep(0.2)
-    fetch_apa(dois$doi[i])
-  })
+  message(glue("Fetching APA citations for {sum(!is.na(works$doi))} DOIs..."))
+  works$apa <- vapply(works$doi, function(d) {
+    if (!is.na(d)) Sys.sleep(0.2)
+    fetch_apa(d)
+  }, character(1), USE.NAMES = FALSE)
 
-  pubs <- dois |> filter(!is.na(apa))
+  # Anything without an APA string gets authors from ORCID for a fallback entry
+  works$authors <- NA_character_
+  need_fallback <- is.na(works$apa)
+  works$authors[need_fallback] <- vapply(
+    works$put_code[need_fallback],
+    function(pc) fetch_orcid_authors(ORCID_ID, pc),
+    character(1), USE.NAMES = FALSE
+  )
+
+  # Report what would previously have been silently dropped
+  no_doi  <- works |> filter(is.na(doi))
+  apa_bad <- works |> filter(!is.na(doi), is.na(apa))
+  no_year <- works |> filter(is.na(year))
+  if (nrow(no_doi))  message("No DOI (using ORCID fallback):\n  - ",
+                             paste(no_doi$title, collapse = "\n  - "))
+  if (nrow(apa_bad)) message("APA lookup failed (using ORCID fallback):\n  - ",
+                             paste(apa_bad$title, " [", apa_bad$doi, "]",
+                                   sep = "", collapse = "\n  - "))
+  if (nrow(no_year)) message("No publication year (listed under 'Other'):\n  - ",
+                             paste(no_year$title, collapse = "\n  - "))
+
+  pubs <- works
   saveRDS(pubs, cache_file)
-  message("Done — cached to ", cache_file)
+  message(glue("Done — {nrow(pubs)} works cached to {cache_file}"))
 }
 ```
 
-```{r render-pubs, echo=FALSE, results='asis'}
+```{r render-pubs, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
 cat('
 <style>
 .pub-entry {
   margin-bottom: 1.25rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(0,0,0,0.08);
-  font-size: 0.95rem;
+  border-bottom: 1px solid var(--bs-border-color, rgba(0,0,0,0.08));
+  font-size: 0.85rem;
   line-height: 1.5;
+}
+/* Main sections: First-author / Collaborations */
+section.level2 > h2 {
+  font-size: 1.6rem;
+  margin-top: 2.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid currentColor;
+}
+/* Year headings inside each section */
+section.level3 > h3 {
+  font-size: 1.05rem;
+  margin-top: 1.5rem;
+  opacity: 0.7;
 }
 .pub-entry:last-of-type {
   border-bottom: none;
@@ -111,47 +190,75 @@ cat('
 </style>
 ')
 
-years <- sort(unique(pubs$year), decreasing = TRUE)
+# ── Split into first-author vs collaborations ──
+# First author = the citation (APA or ORCID fallback author list) starts with your name
+lead_text <- ifelse(!is.na(pubs$apa), pubs$apa, pubs$authors)
+pubs$first_author <- !is.na(lead_text) &
+  grepl("^\\s*(Goodge, T|Thomas (A\\.? )?Goodge|T\\. ?(A\\. ?)?Goodge)", lead_text)
+message(glue("First-author: {sum(pubs$first_author)}, collaborations: {sum(!pubs$first_author)}"))
+message("Citation starts:\n  ", paste(substr(lead_text, 1, 30), collapse = "\n  "))
 
-for (yr in years) {
-  cat(glue('\n\n## {yr}\n\n'))
-  yr_pubs <- pubs |> filter(year == yr)
+render_section <- function(section_pubs, section_title) {
+  if (nrow(section_pubs) == 0) return(invisible())
+  cat('\n\n## ', section_title, '\n\n', sep = '')
 
-  for (i in seq_len(nrow(yr_pubs))) {
-    p <- yr_pubs[i, ]
+  # Years newest first; works with no year go at the end under "Other"
+  years <- sort(unique(section_pubs$year[!is.na(section_pubs$year)]), decreasing = TRUE)
+  if (any(is.na(section_pubs$year))) years <- c(years, NA)
 
-   apa_html <- gsub(
-      HIGHLIGHT,
-      glue('<strong>{HIGHLIGHT}</strong>'),
-      htmltools::htmlEscape(p$apa)
-    )
+  for (yr in years) {
+    heading <- if (is.na(yr)) "Other" else yr
+    cat('\n\n### ', heading, '\n\n', sep = '')
+    yr_pubs <- if (is.na(yr)) filter(section_pubs, is.na(year)) else filter(section_pubs, year == yr)
 
-    # Make the title a hyperlink to the DOI (replaces underline)
-    apa_html <- gsub(
-      "(\\(\\d{4}\\)\\. )([^.]+\\.)",
-      glue("\\1<a href='https://doi.org/{p$doi}' target='_blank' rel='noopener'>\\2</a>"),
-      apa_html
-    )
+    for (i in seq_len(nrow(yr_pubs))) {
+      p <- yr_pubs[i, ]
 
-    # Italicise the venue
-    apa_html <- gsub(
-      "(</a> )([^,.]+)",
-      "\\1<em>\\2</em>",
-      apa_html
-    )
+      if (!is.na(p$apa)) {
+        # ── APA citation from doi.org ──
+        # Crossref sometimes returns "&amp;" (or "&Amp;") already escaped
+        apa_raw  <- gsub("&amp;", "&", p$apa, ignore.case = TRUE)
+        # Remove the trailing DOI URL first, so it can't be mistaken for a venue
+        apa_raw  <- sub("\\s*https?://(dx\\.)?doi\\.org/\\S+\\s*$", "", apa_raw, perl = TRUE)
+        apa_html <- htmltools::htmlEscape(apa_raw)
 
-    # Remove the trailing DOI URL from the string entirely
-    apa_html <- gsub(
-      " https://doi\\.org/[^\\s<]+",
-      "",
-      apa_html
-    )
+        # Make the title a hyperlink to the DOI
+        apa_html <- gsub(
+          "(\\(\\d{4}[^)]*\\)\\. )([^.]+\\.)",
+          glue("\\1<a href='https://doi.org/{p$doi}' target='_blank' rel='noopener'>\\2</a>"),
+          apa_html
+        )
 
-    cat(glue('
-<div class="pub-entry">
-  <p class="pub-apa">{apa_html}</p>
-</div>
-'))
+        # Italicise the venue
+        apa_html <- gsub("(</a> )([^,.]+)", "\\1<em>\\2</em>", apa_html)
+
+      } else {
+        # ── Fallback built from ORCID metadata ──
+        link <- if (!is.na(p$doi)) paste0("https://doi.org/", p$doi) else p$url
+        title_html <- htmltools::htmlEscape(p$title)
+        if (!is.na(link)) {
+          title_html <- glue("<a href='{link}' target='_blank' rel='noopener'>{title_html}</a>")
+        }
+        parts <- c(
+          if (!is.na(p$authors)) htmltools::htmlEscape(p$authors),
+          if (!is.na(p$year)) glue("({p$year})."),
+          paste0(title_html, "."),
+          if (!is.na(p$journal)) paste0("<em>", htmltools::htmlEscape(p$journal), "</em>.")
+          else if (identical(p$type, "dissertation-thesis")) "<em>Doctoral thesis, University of Glasgow</em>."
+        )
+        apa_html <- paste(parts, collapse = " ")
+      }
+
+      # Bold your name
+      apa_html <- gsub(HIGHLIGHT, "<strong>\\1</strong>", apa_html)
+
+      # Blank lines around each block so the next heading isn't swallowed as HTML
+      cat('\n\n<div class="pub-entry">\n<p class="pub-apa">', apa_html,
+          '</p>\n</div>\n\n', sep = '')
+    }
   }
 }
+
+render_section(filter(pubs, first_author),  "First-author publications")
+render_section(filter(pubs, !first_author), "Collaborations")
 ```
