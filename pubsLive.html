@@ -37,10 +37,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b758ccaa5987ceb1b75504551e579abf.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e31584831b205ffbb2d98406f31c2a5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-edea2f37dd155b60faf08ba51f9639de.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-24772959a0e306aba8d7698078628ce7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-edea2f37dd155b60faf08ba51f9639de.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -73,7 +77,169 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -98,13 +264,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link active" href="./pubsLive.html" aria-current="page"> 
 <span class="menu-text">Publications</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./currvit.html"> 
-<span class="menu-text">CV</span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -118,17 +281,27 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">2026</a></li>
-  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">2025</a></li>
-  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">2024</a></li>
-  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">2023</a></li>
-  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">2021</a></li>
-  <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5">2020</a></li>
+  <li><a href="#first-author-publications" id="toc-first-author-publications" class="nav-link active" data-scroll-target="#first-author-publications">First-author publications</a>
+  <ul class="collapse">
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">2026</a></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">2024</a></li>
+  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">2023</a></li>
+  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">2021</a></li>
+  </ul></li>
+  <li><a href="#collaborations" id="toc-collaborations" class="nav-link" data-scroll-target="#collaborations">Collaborations</a>
+  <ul class="collapse">
+  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">2026</a></li>
+  <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5">2025</a></li>
+  <li><a href="#section-6" id="toc-section-6" class="nav-link" data-scroll-target="#section-6">2024</a></li>
+  <li><a href="#section-7" id="toc-section-7" class="nav-link" data-scroll-target="#section-7">2023</a></li>
+  <li><a href="#section-8" id="toc-section-8" class="nav-link" data-scroll-target="#section-8">2020</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -181,8 +354,50 @@ ul.task-list li input[type="checkbox"] {
 .pub-badge:hover { opacity: 0.85; }
 .badge-doi { background-color: #0076be; }
 </style>
-<section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section">2026</h2>
+<section id="first-author-publications" class="level2">
+<h2 class="anchored" data-anchor-id="first-author-publications">First-author publications</h2>
+<section id="section" class="level3">
+<h3 class="anchored" data-anchor-id="section">2026</h3>
+<div class="pub-entry">
+<p class="pub-apa">
+<strong>Goodge, T.</strong>, Pollick, F., &amp; Brewster, S. (2026). <a href="https://doi.org/10.1145/3820654" target="_blank" rel="noopener">The Effects of Using a Virtual Agent to Signal Danger on Hazard Prediction Ability in Conditionally Automated Driving.</a> <em>ACM Transactions on Computer-Human Interaction</em>, 33(4), 1–57.
+</p>
+</div>
+<div class="pub-entry">
+<p class="pub-apa">
+<strong>Goodge, T.</strong>, Pollick, F., &amp; Brewster, S. (2026). <a href="https://doi.org/10.1145/3807942" target="_blank" rel="noopener">ARe you watching the road? Comparing Gaze Behaviour and Hazard Prediction between Heads-Up and Heads-Down NDRT Presentation in Augmented Reality.</a> <em>ACM Transactions on Applied Perception</em>.
+</p>
+</div>
+</section>
+<section id="section-1" class="level3">
+<h3 class="anchored" data-anchor-id="section-1">2024</h3>
+<div class="pub-entry">
+<p class="pub-apa">
+<strong>Goodge, T.</strong> A., Pollick, F., &amp; Brewster, S. A. (2024). <a href="https://doi.org/10.1145/3613904.3642300" target="_blank" rel="noopener">Can You Hazard a Guess?: Evaluating the Effect of Augmented Reality Cues on Driver Hazard Prediction.</a> <em>Proceedings of the CHI Conference on Human Factors in Computing Systems</em>, 1–28.
+</p>
+</div>
+</section>
+<section id="section-2" class="level3">
+<h3 class="anchored" data-anchor-id="section-2">2023</h3>
+<div class="pub-entry">
+<p class="pub-apa">
+<strong>Goodge, T.</strong>, Li, J., Patel, S. G., Gravis, V., &amp; Kim, S. (2023). <a href="https://doi.org/10.1145/3581961.3609859" target="_blank" rel="noopener">Enhancing Explainability of Automated Vehicles with Culturally-Aware HMIs.</a> <em>Adjunct Proceedings of the 15th International Conference on Automotive User Interfaces and Interactive Vehicular Applications</em>, 337–339.
+</p>
+</div>
+</section>
+<section id="section-3" class="level3">
+<h3 class="anchored" data-anchor-id="section-3">2021</h3>
+<div class="pub-entry">
+<p class="pub-apa">
+<strong>Goodge, T.</strong>, Kroll, V., Vernon, M., Ventsislavova, P., &amp; Crundall, D. (2021). <a href="https://doi.org/10.1016/j.apergo.2021.103549" target="_blank" rel="noopener">A comparison of cybersickness symptoms across 360-degree hazard perception and hazard prediction tests for drivers.</a> <em>Applied Ergonomics</em>, 97, 103549.
+</p>
+</div>
+</section>
+</section>
+<section id="collaborations" class="level2">
+<h2 class="anchored" data-anchor-id="collaborations">Collaborations</h2>
+<section id="section-4" class="level3">
+<h3 class="anchored" data-anchor-id="section-4">2026</h3>
 <div class="pub-entry">
 <p class="pub-apa">
 Perera, K. T., McGill, M., Pöhlmann, K. M. T., <strong>Goodge, T.</strong>, Wilson, G., &amp; O’Hagan, J. (2026). <a href="https://doi.org/10.1145/3861188.3861204" target="_blank" rel="noopener">LED Astray: Analysing Reddit Discourse on the Visibility, Interpretation, and Circumvention of Bystander Recording LED Notifications on Meta Smart Glasses.</a> <em>Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia</em>, 429–443.
@@ -195,22 +410,12 @@ Kwok, B. W., <strong>Goodge, T.</strong>, Sim, R. Y. H., Chen, K., &amp; Lee, J.
 </div>
 <div class="pub-entry">
 <p class="pub-apa">
-<strong>Goodge, T.</strong>, Pollick, F., &amp; Brewster, S. (2026). <a href="https://doi.org/10.1145/3820654" target="_blank" rel="noopener">The Effects of Using a Virtual Agent to Signal Danger on Hazard Prediction Ability in Conditionally Automated Driving.</a> <em>ACM Transactions on Computer-Human Interaction</em>, 33(4), 1–57.
-</p>
-</div>
-<div class="pub-entry">
-<p class="pub-apa">
 Henderson, C., O’Hagan, J., <strong>Goodge, T.</strong>, &amp; McGill, M. (2026). <a href="https://doi.org/10.1145/3788851.3815025" target="_blank" rel="noopener">MovieMetaViewer: Extending TV Movie Browsing Interfaces to Visualise and Filter Based on Hidden or Unlinked Metadata using Augmented Reality Overlays.</a> <em>Proceedings of the 2026 ACM International Conference on Interactive Media Experiences</em>, 456–462.
 </p>
 </div>
 <div class="pub-entry">
 <p class="pub-apa">
 O’Hagan, J., Wilson, G., <strong>Goodge, T.</strong>, Drago, D., &amp; McGill, M. (2026). <a href="https://doi.org/10.1145/3811427.3811475" target="_blank" rel="noopener">The BrutARlist: Exploring How and Why Individuals Alter a Known Brutalist Building with Augmented Reality.</a> <em>Proceedings of the 2026 International Conference on Advanced Visual Interfaces</em>, 1–5.
-</p>
-</div>
-<div class="pub-entry">
-<p class="pub-apa">
-<strong>Goodge, T.</strong>, Pollick, F., &amp; Brewster, S. (2026). <a href="https://doi.org/10.1145/3807942" target="_blank" rel="noopener">ARe you watching the road? Comparing Gaze Behaviour and Hazard Prediction between Heads-Up and Heads-Down NDRT Presentation in Augmented Reality.</a> <em>ACM Transactions on Applied Perception</em>.
 </p>
 </div>
 <div class="pub-entry">
@@ -229,8 +434,8 @@ Crundall, D., Kroll, V., <strong>Goodge, T.</strong>, van Loon, E., van Gordon, 
 </p>
 </div>
 </section>
-<section id="section-1" class="level2">
-<h2 class="anchored" data-anchor-id="section-1">2025</h2>
+<section id="section-5" class="level3">
+<h3 class="anchored" data-anchor-id="section-5">2025</h3>
 <div class="pub-entry">
 <p class="pub-apa">
 Kwok, B. W.-J., <strong>Goodge, T.</strong> A., Sim, R. Y.-H., Chen, K., &amp; Lee, J. S.-A. (2025). <a href="https://doi.org/10.1145/3744335.3758516" target="_blank" rel="noopener">An Initial Systematic Review of eHMIs for underrepresented VRUs: Elderly, Children &amp;amp; People with Disabilities.</a> <em>Adjunct Proceedings of the 17th International Conference on Automotive User Interfaces and Interactive Vehicular Applications</em>, 268–275.
@@ -242,8 +447,8 @@ Thomas A Goodge (2025) <a href="https://theses.gla.ac.uk/84942/" target="_blank"
 </p>
 </div>
 </section>
-<section id="section-2" class="level2">
-<h2 class="anchored" data-anchor-id="section-2">2024</h2>
+<section id="section-6" class="level3">
+<h3 class="anchored" data-anchor-id="section-6">2024</h3>
 <div class="pub-entry">
 <p class="pub-apa">
 Srour Zreik, R., <strong>Goodge, T.</strong>, Harvey, M., &amp; Brewster, S. (2024). <a href="https://doi.org/10.1145/3676533" target="_blank" rel="noopener">Where’s my TOR?: Evaluating the Effect of Take-Over Request Source on Older Drivers’ Control Transition in Level 3 Cars.</a> <em>Proceedings of the ACM on Human-Computer Interaction</em>, 8(MHCI), 1–25.
@@ -259,35 +464,17 @@ Al-Taie, A., Wilson, G., <strong>Goodge, T.</strong>, Pollick, F., &amp; Brewste
 Farzand, H., Al Baiaty Suarez, D., <strong>Goodge, T.</strong>, Macdonald, S. A., Marky, K., Khamis, M., &amp; Cairns, P. (2024). <a href="https://doi.org/10.1145/3613905.3650751" target="_blank" rel="noopener">Beyond Aesthetics: Evaluating Response Widgets for Reliability &amp;amp; Construct Validity of Scale Questionnaires.</a> <em>Extended Abstracts of the CHI Conference on Human Factors in Computing Systems</em>, 1–7.
 </p>
 </div>
-<div class="pub-entry">
-<p class="pub-apa">
-<strong>Goodge, T.</strong> A., Pollick, F., &amp; Brewster, S. A. (2024). <a href="https://doi.org/10.1145/3613904.3642300" target="_blank" rel="noopener">Can You Hazard a Guess?: Evaluating the Effect of Augmented Reality Cues on Driver Hazard Prediction.</a> <em>Proceedings of the CHI Conference on Human Factors in Computing Systems</em>, 1–28.
-</p>
-</div>
 </section>
-<section id="section-3" class="level2">
-<h2 class="anchored" data-anchor-id="section-3">2023</h2>
-<div class="pub-entry">
-<p class="pub-apa">
-<strong>Goodge, T.</strong>, Li, J., Patel, S. G., Gravis, V., &amp; Kim, S. (2023). <a href="https://doi.org/10.1145/3581961.3609859" target="_blank" rel="noopener">Enhancing Explainability of Automated Vehicles with Culturally-Aware HMIs.</a> <em>Adjunct Proceedings of the 15th International Conference on Automotive User Interfaces and Interactive Vehicular Applications</em>, 337–339.
-</p>
-</div>
+<section id="section-7" class="level3">
+<h3 class="anchored" data-anchor-id="section-7">2023</h3>
 <div class="pub-entry">
 <p class="pub-apa">
 Al-Taie, A., Pöhlmann, K. M. T., <strong>Goodge, T.</strong>, Matviienko, A., Pollick, F., &amp; Brewster, S. (2023). <a href="https://doi.org/10.1145/3582700.3582730" target="_blank" rel="noopener">Cyborgs on the Road: Workshop on Augmenting Road Users to Quantify their Behaviour.</a> <em>Augmented Humans Conference</em>, 374–378.
 </p>
 </div>
 </section>
-<section id="section-4" class="level2">
-<h2 class="anchored" data-anchor-id="section-4">2021</h2>
-<div class="pub-entry">
-<p class="pub-apa">
-<strong>Goodge, T.</strong>, Kroll, V., Vernon, M., Ventsislavova, P., &amp; Crundall, D. (2021). <a href="https://doi.org/10.1016/j.apergo.2021.103549" target="_blank" rel="noopener">A comparison of cybersickness symptoms across 360-degree hazard perception and hazard prediction tests for drivers.</a> <em>Applied Ergonomics</em>, 97, 103549.
-</p>
-</div>
-</section>
-<section id="section-5" class="level2">
-<h2 class="anchored" data-anchor-id="section-5">2020</h2>
+<section id="section-8" class="level3">
+<h3 class="anchored" data-anchor-id="section-8">2020</h3>
 <div class="pub-entry">
 <p class="pub-apa">
 Kroll, V., Mackenzie, A. K., <strong>Goodge, T.</strong>, Hill, R., Davies, R., &amp; Crundall, D. (2020). <a href="https://doi.org/10.1016/j.aap.2020.105607" target="_blank" rel="noopener">Creating a hazard-based training and assessment tool for emergency response drivers.</a> <em>Accident Analysis &amp;Amp; Prevention</em>, 144, 105607.
@@ -296,10 +483,24 @@ Kroll, V., Mackenzie, A. K., <strong>Goodge, T.</strong>, Hill, R., Davies, R., 
 
 
 </section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
