@@ -261,7 +261,7 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./pubsLive.html" aria-current="page"> 
+    <a class="nav-link" href="./pubsLive.qmd"> 
 <span class="menu-text">Publications</span></a>
   </li>  
 </ul>
@@ -284,17 +284,18 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#first-author-publications" id="toc-first-author-publications" class="nav-link active" data-scroll-target="#first-author-publications">First-author publications</a>
   <ul class="collapse">
   <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">2026</a></li>
-  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">2024</a></li>
-  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">2023</a></li>
-  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">2021</a></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">2025</a></li>
+  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">2024</a></li>
+  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">2023</a></li>
+  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">2021</a></li>
   </ul></li>
   <li><a href="#collaborations" id="toc-collaborations" class="nav-link" data-scroll-target="#collaborations">Collaborations</a>
   <ul class="collapse">
-  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">2026</a></li>
-  <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5">2025</a></li>
-  <li><a href="#section-6" id="toc-section-6" class="nav-link" data-scroll-target="#section-6">2024</a></li>
-  <li><a href="#section-7" id="toc-section-7" class="nav-link" data-scroll-target="#section-7">2023</a></li>
-  <li><a href="#section-8" id="toc-section-8" class="nav-link" data-scroll-target="#section-8">2020</a></li>
+  <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5">2026</a></li>
+  <li><a href="#section-6" id="toc-section-6" class="nav-link" data-scroll-target="#section-6">2025</a></li>
+  <li><a href="#section-7" id="toc-section-7" class="nav-link" data-scroll-target="#section-7">2024</a></li>
+  <li><a href="#section-8" id="toc-section-8" class="nav-link" data-scroll-target="#section-8">2023</a></li>
+  <li><a href="#section-9" id="toc-section-9" class="nav-link" data-scroll-target="#section-9">2020</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -326,9 +327,22 @@ ul.task-list li input[type="checkbox"] {
 .pub-entry {
   margin-bottom: 1.25rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(0,0,0,0.08);
-  font-size: 0.95rem;
+  border-bottom: 1px solid var(--bs-border-color, rgba(0,0,0,0.08));
+  font-size: 0.85rem;
   line-height: 1.5;
+}
+/* Main sections: First-author / Collaborations */
+section.level2 > h2 {
+  font-size: 1.6rem;
+  margin-top: 2.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid currentColor;
+}
+/* Year headings inside each section */
+section.level3 > h3 {
+  font-size: 1.05rem;
+  margin-top: 1.5rem;
+  opacity: 0.7;
 }
 .pub-entry:last-of-type {
   border-bottom: none;
@@ -370,23 +384,31 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </section>
 <section id="section-1" class="level3">
-<h3 class="anchored" data-anchor-id="section-1">2024</h3>
+<h3 class="anchored" data-anchor-id="section-1">2025</h3>
 <div class="pub-entry">
 <p class="pub-apa">
-<strong>Goodge, T.</strong> A., Pollick, F., &amp; Brewster, S. A. (2024). <a href="https://doi.org/10.1145/3613904.3642300" target="_blank" rel="noopener">Can You Hazard a Guess?: Evaluating the Effect of Augmented Reality Cues on Driver Hazard Prediction.</a> <em>Proceedings of the CHI Conference on Human Factors in Computing Systems</em>, 1–28.
+<strong>Thomas A Goodge</strong> (2025). <a href="https://theses.gla.ac.uk/84942/" target="_blank" rel="noopener">Investigating the effects of augmented reality cues during non-driving related tasks on the situational awareness of drivers</a>. <em>Doctoral thesis, University of Glasgow</em>.
 </p>
 </div>
 </section>
 <section id="section-2" class="level3">
-<h3 class="anchored" data-anchor-id="section-2">2023</h3>
+<h3 class="anchored" data-anchor-id="section-2">2024</h3>
+<div class="pub-entry">
+<p class="pub-apa">
+<strong>Goodge, T. A.</strong>, Pollick, F., &amp; Brewster, S. A. (2024). <a href="https://doi.org/10.1145/3613904.3642300" target="_blank" rel="noopener">Can You Hazard a Guess?: Evaluating the Effect of Augmented Reality Cues on Driver Hazard Prediction.</a> <em>Proceedings of the CHI Conference on Human Factors in Computing Systems</em>, 1–28.
+</p>
+</div>
+</section>
+<section id="section-3" class="level3">
+<h3 class="anchored" data-anchor-id="section-3">2023</h3>
 <div class="pub-entry">
 <p class="pub-apa">
 <strong>Goodge, T.</strong>, Li, J., Patel, S. G., Gravis, V., &amp; Kim, S. (2023). <a href="https://doi.org/10.1145/3581961.3609859" target="_blank" rel="noopener">Enhancing Explainability of Automated Vehicles with Culturally-Aware HMIs.</a> <em>Adjunct Proceedings of the 15th International Conference on Automotive User Interfaces and Interactive Vehicular Applications</em>, 337–339.
 </p>
 </div>
 </section>
-<section id="section-3" class="level3">
-<h3 class="anchored" data-anchor-id="section-3">2021</h3>
+<section id="section-4" class="level3">
+<h3 class="anchored" data-anchor-id="section-4">2021</h3>
 <div class="pub-entry">
 <p class="pub-apa">
 <strong>Goodge, T.</strong>, Kroll, V., Vernon, M., Ventsislavova, P., &amp; Crundall, D. (2021). <a href="https://doi.org/10.1016/j.apergo.2021.103549" target="_blank" rel="noopener">A comparison of cybersickness symptoms across 360-degree hazard perception and hazard prediction tests for drivers.</a> <em>Applied Ergonomics</em>, 97, 103549.
@@ -396,8 +418,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="collaborations" class="level2">
 <h2 class="anchored" data-anchor-id="collaborations">Collaborations</h2>
-<section id="section-4" class="level3">
-<h3 class="anchored" data-anchor-id="section-4">2026</h3>
+<section id="section-5" class="level3">
+<h3 class="anchored" data-anchor-id="section-5">2026</h3>
 <div class="pub-entry">
 <p class="pub-apa">
 Perera, K. T., McGill, M., Pöhlmann, K. M. T., <strong>Goodge, T.</strong>, Wilson, G., &amp; O’Hagan, J. (2026). <a href="https://doi.org/10.1145/3861188.3861204" target="_blank" rel="noopener">LED Astray: Analysing Reddit Discourse on the Visibility, Interpretation, and Circumvention of Bystander Recording LED Notifications on Meta Smart Glasses.</a> <em>Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia</em>, 429–443.
@@ -430,25 +452,20 @@ Wilson, G., <strong>Goodge, T.</strong>, O’Hagan, J., &amp; McGill, M. (2026).
 </div>
 <div class="pub-entry">
 <p class="pub-apa">
-Crundall, D., Kroll, V., <strong>Goodge, T.</strong>, van Loon, E., van Gordon, W., Harrison, L., &amp; Griffiths, M. D. (2026). <a href="https://doi.org/10.2139/ssrn.7292330" target="_blank" rel="noopener">The impact of mindfulness training on driver behaviour.</a> <em>https://doi</em>.org/10.2139/ssrn.7292330
-</p>
-</div>
-</section>
-<section id="section-5" class="level3">
-<h3 class="anchored" data-anchor-id="section-5">2025</h3>
-<div class="pub-entry">
-<p class="pub-apa">
-Kwok, B. W.-J., <strong>Goodge, T.</strong> A., Sim, R. Y.-H., Chen, K., &amp; Lee, J. S.-A. (2025). <a href="https://doi.org/10.1145/3744335.3758516" target="_blank" rel="noopener">An Initial Systematic Review of eHMIs for underrepresented VRUs: Elderly, Children &amp;amp; People with Disabilities.</a> <em>Adjunct Proceedings of the 17th International Conference on Automotive User Interfaces and Interactive Vehicular Applications</em>, 268–275.
-</p>
-</div>
-<div class="pub-entry">
-<p class="pub-apa">
-Thomas A Goodge (2025) <a href="https://theses.gla.ac.uk/84942/" target="_blank" rel="noopener">Investigating the effects of augmented reality cues during non-driving related tasks on the situational awareness of drivers</a>.
+Crundall, D., Kroll, V., <strong>Goodge, T.</strong>, van Loon, E., van Gordon, W., Harrison, L., &amp; Griffiths, M. D. (2026). <a href="https://doi.org/10.2139/ssrn.7292330" target="_blank" rel="noopener">The impact of mindfulness training on driver behaviour.</a>
 </p>
 </div>
 </section>
 <section id="section-6" class="level3">
-<h3 class="anchored" data-anchor-id="section-6">2024</h3>
+<h3 class="anchored" data-anchor-id="section-6">2025</h3>
+<div class="pub-entry">
+<p class="pub-apa">
+Kwok, B. W.-J., <strong>Goodge, T. A.</strong>, Sim, R. Y.-H., Chen, K., &amp; Lee, J. S.-A. (2025). <a href="https://doi.org/10.1145/3744335.3758516" target="_blank" rel="noopener">An Initial Systematic Review of eHMIs for underrepresented VRUs: Elderly, Children &amp; People with Disabilities.</a> <em>Adjunct Proceedings of the 17th International Conference on Automotive User Interfaces and Interactive Vehicular Applications</em>, 268–275.
+</p>
+</div>
+</section>
+<section id="section-7" class="level3">
+<h3 class="anchored" data-anchor-id="section-7">2024</h3>
 <div class="pub-entry">
 <p class="pub-apa">
 Srour Zreik, R., <strong>Goodge, T.</strong>, Harvey, M., &amp; Brewster, S. (2024). <a href="https://doi.org/10.1145/3676533" target="_blank" rel="noopener">Where’s my TOR?: Evaluating the Effect of Take-Over Request Source on Older Drivers’ Control Transition in Level 3 Cars.</a> <em>Proceedings of the ACM on Human-Computer Interaction</em>, 8(MHCI), 1–25.
@@ -461,23 +478,23 @@ Al-Taie, A., Wilson, G., <strong>Goodge, T.</strong>, Pollick, F., &amp; Brewste
 </div>
 <div class="pub-entry">
 <p class="pub-apa">
-Farzand, H., Al Baiaty Suarez, D., <strong>Goodge, T.</strong>, Macdonald, S. A., Marky, K., Khamis, M., &amp; Cairns, P. (2024). <a href="https://doi.org/10.1145/3613905.3650751" target="_blank" rel="noopener">Beyond Aesthetics: Evaluating Response Widgets for Reliability &amp;amp; Construct Validity of Scale Questionnaires.</a> <em>Extended Abstracts of the CHI Conference on Human Factors in Computing Systems</em>, 1–7.
+Farzand, H., Al Baiaty Suarez, D., <strong>Goodge, T.</strong>, Macdonald, S. A., Marky, K., Khamis, M., &amp; Cairns, P. (2024). <a href="https://doi.org/10.1145/3613905.3650751" target="_blank" rel="noopener">Beyond Aesthetics: Evaluating Response Widgets for Reliability &amp; Construct Validity of Scale Questionnaires.</a> <em>Extended Abstracts of the CHI Conference on Human Factors in Computing Systems</em>, 1–7.
 </p>
 </div>
 </section>
-<section id="section-7" class="level3">
-<h3 class="anchored" data-anchor-id="section-7">2023</h3>
+<section id="section-8" class="level3">
+<h3 class="anchored" data-anchor-id="section-8">2023</h3>
 <div class="pub-entry">
 <p class="pub-apa">
 Al-Taie, A., Pöhlmann, K. M. T., <strong>Goodge, T.</strong>, Matviienko, A., Pollick, F., &amp; Brewster, S. (2023). <a href="https://doi.org/10.1145/3582700.3582730" target="_blank" rel="noopener">Cyborgs on the Road: Workshop on Augmenting Road Users to Quantify their Behaviour.</a> <em>Augmented Humans Conference</em>, 374–378.
 </p>
 </div>
 </section>
-<section id="section-8" class="level3">
-<h3 class="anchored" data-anchor-id="section-8">2020</h3>
+<section id="section-9" class="level3">
+<h3 class="anchored" data-anchor-id="section-9">2020</h3>
 <div class="pub-entry">
 <p class="pub-apa">
-Kroll, V., Mackenzie, A. K., <strong>Goodge, T.</strong>, Hill, R., Davies, R., &amp; Crundall, D. (2020). <a href="https://doi.org/10.1016/j.aap.2020.105607" target="_blank" rel="noopener">Creating a hazard-based training and assessment tool for emergency response drivers.</a> <em>Accident Analysis &amp;Amp; Prevention</em>, 144, 105607.
+Kroll, V., Mackenzie, A. K., <strong>Goodge, T.</strong>, Hill, R., Davies, R., &amp; Crundall, D. (2020). <a href="https://doi.org/10.1016/j.aap.2020.105607" target="_blank" rel="noopener">Creating a hazard-based training and assessment tool for emergency response drivers.</a> <em>Accident Analysis &amp; Prevention</em>, 144, 105607.
 </p>
 </div>
 
